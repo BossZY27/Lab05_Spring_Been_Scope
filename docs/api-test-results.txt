@@ -1,0 +1,61 @@
+﻿Lab05 Coffee Menu Service - API Test Results
+Student: Pakin Meksuwan
+Student ID: 673380054-1
+Sec: 1 CP
+
+1. GET all coffees
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" http://localhost:8080/coffees
+Response:
+[{"id":1,"name":"Espresso","price":45.0},{"id":2,"name":"Latte","price":55.0}]
+HTTP_STATUS:200
+
+2. GET coffee by id
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" http://localhost:8080/coffees/1
+Response:
+{"id":1,"name":"Espresso","price":45.0}
+HTTP_STATUS:200
+
+3. POST create coffee
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" -X POST http://localhost:8080/coffees -H "Content-Type: application/json" -d "{\"name\":\"Cappuccino\",\"price\":60.0}"
+Response:
+{"id":3,"name":"Cappuccino","price":60.0}
+HTTP_STATUS:201
+
+4. GET after POST
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" http://localhost:8080/coffees
+Response:
+[{"id":1,"name":"Espresso","price":45.0},{"id":2,"name":"Latte","price":55.0},{"id":3,"name":"Cappuccino","price":60.0}]
+HTTP_STATUS:200
+
+5. PUT update coffee
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" -X PUT http://localhost:8080/coffees/2 -H "Content-Type: application/json" -d "{\"name\":\"Latte\",\"price\":50.0}"
+Response:
+{"id":2,"name":"Latte","price":50.0}
+HTTP_STATUS:200
+
+6. DELETE coffee
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" -X DELETE http://localhost:8080/coffees/3
+Response:
+
+HTTP_STATUS:204
+
+7. GET after DELETE
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" http://localhost:8080/coffees
+Response:
+[{"id":1,"name":"Espresso","price":45.0},{"id":2,"name":"Latte","price":50.0}]
+HTTP_STATUS:200
+
+8. Bonus search by name
+Command:
+curl.exe -s -w "\nHTTP_STATUS:%{http_code}\n" "http://localhost:8080/coffees/search?name=lat"
+Response:
+[{"id":2,"name":"Latte","price":50.0}]
+HTTP_STATUS:200
+
